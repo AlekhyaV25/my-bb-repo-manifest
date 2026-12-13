@@ -47,6 +47,7 @@ spec:
     - metadata:
         name: bank-persistent-storage
       spec:
+        storageClassName: gp2
         accessModes:
           - ReadWriteOnce
         resources:
