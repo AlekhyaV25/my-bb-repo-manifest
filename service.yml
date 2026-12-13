@@ -13,17 +13,18 @@ spec:
       port: 80
       targetPort: 80
 
-
 ---
+# App connects here. Name must match DB_HOST in configmap.yml.
 apiVersion: v1
 kind: Service
 metadata:
-  name: bank-mysql-service
+  name: mysqldb
   namespace: default
 spec:
-  ClusterIP: None
+  type: ClusterIP
   selector:
-    app: bank-mysql
+    app: db          # was app: bank-mysql, which matched no pods
   ports:
     - protocol: TCP
       port: 3306
+      targetPort: 3306
