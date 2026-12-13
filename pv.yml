@@ -1,12 +1,22 @@
+
 ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: bank-pv
-  namespace: default
 spec:
   capacity:
     storage: 1Gi
+
+  volumeMode: Filesystem
+
   accessModes:
     - ReadWriteOnce
+
   persistentVolumeReclaimPolicy: Retain
+
+  storageClassName: manual
+
+  awsElasticBlockStore:
+    volumeID:  vol-09b3d22ac6264264c
+    fsType: ext4
