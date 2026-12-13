@@ -18,14 +18,16 @@ spec:
     metadata:
       labels:
         app: db
+
     spec:
       containers:
         - name: bank-container
           image: 324908171224.dkr.ecr.us-east-1.amazonaws.com/bank:db
 
           ports:
-            - containerPort: 3306
-              name: mysql
+            - name: mysql
+              containerPort: 3306
+              protocol: TCP
 
           resources:
             requests:
@@ -46,10 +48,12 @@ spec:
   volumeClaimTemplates:
     - metadata:
         name: bank-persistent-storage
+
       spec:
         storageClassName: gp2
         accessModes:
           - ReadWriteOnce
+
         resources:
           requests:
             storage: 1Gi
