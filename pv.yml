@@ -6,7 +6,7 @@ metadata:
   name: bank-pv
 spec:
   capacity:
-    storage: 1Gi
+    storage: 10Gi
 
   volumeMode: Filesystem
 
